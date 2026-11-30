@@ -1,20 +1,57 @@
 # Ren'Py Visual Novel Production
 
-This Codex skill helps implement and extend visual novels in Ren'Py. It focuses on project-aware game integration: scenes, branching routes, story state, screens, saves, and relevant validation. It does not assume a specific project's folder layout, narrative ledger, UI, asset pipeline, or testing setup.
+**Ren'Py 视觉小说工程制作**是一项面向 Ren'Py 视觉小说项目的 Codex skill。它帮助把项目中的剧本、路线、状态和界面设计接入可运行的游戏，同时尊重每个项目已经形成的目录结构、叙事约定、美术流程和验证方式。
 
-## Interactive Narrative Game Production
+这是一项工程制作能力，不是一份预设所有视觉小说都必须遵守的项目规范。使用时会先了解当前工程和用户本轮要求，再按实际影响范围修改脚本或界面；不会假设项目一定有剧情台账、人物栏、图鉴、特定测试框架或固定的资源目录。
 
-This skill is one of two complementary skills for visual-novel production:
+## 它能做什么
 
-- [Visual Narrative Game Production](https://github.com/wyf345/visual-narrative-game-production) focuses on scene experience, shot choices, image-text staging, and visual continuity.
-- [Ren'Py Visual Novel Production](https://github.com/wyf345/renpy-visual-novel-production) focuses on integrating narrative into Ren'Py projects, including routes, state, screens, saves, and project-specific validation.
+- 将新场景或剧情段接入 Ren'Py 脚本流程，理清入口、共用段、选项、条件分支与出口。
+- 追踪影响后续剧情的路线、角色认知、关系、道具和持久化状态。
+- 扩展项目已有的 screen、菜单、人物资料、图鉴、通知、状态页或其他游戏界面。
+- 修改 Ren'Py 状态逻辑时，考虑存档、读档、回滚和既有存档兼容等可能影响。
+- 沿用项目现有的脚本、界面、资源和测试方式，并对受影响行为进行有针对性的验证。
+- 在早期原型中，根据已有的剧本、概念和代码继续推进，不要求先建立完整生产管线。
 
-Use either skill independently. Combine them when a task needs both creative staging and Ren'Py implementation.
+## 适合什么时候使用
 
-## Install
+- 要把一幕剧情、选项或新路线接进 Ren'Py 游戏。
+- 玩家选择需要影响后续场景、人物资料、道具、资源或故事状态。
+- 要修改 screen、菜单、状态栏、图鉴、通知或其他 Ren'Py 界面。
+- 新增变量或持久状态后，需要检查路线、存读档、回滚或旧存档行为。
+- 工程报错、lint 失败、测试不完整，或需要确认游戏中的实际流程。
 
-Copy the `renpy-visual-novel-production` folder into a skills directory recognized by your Codex installation. The location can vary by platform and setup. Then invoke it with `$renpy-visual-novel-production`, or let Codex select it when the task matches its description.
+## 工作方式
 
-## Files
+1. 阅读项目说明和与任务相关的脚本、界面及状态实现，确认 Ren'Py 版本和现有约定。
+2. 沿受影响的路线追踪行为，了解选择前提、分支差异、状态变化与后续出口。
+3. 按项目已有实现方式完成必要改动，避免无关重构或重复造一套已有系统。
+4. 根据风险和改动范围选择 lint、路线测试、界面交互或存档验证；没有实际运行成功的检查会明确标记为未验证。
+5. 清楚区分自动化检查、实际游戏试玩、审美判断和正式剧情批准。
 
-- `SKILL.md` is the skill entrypoint.
+这是一个指导思路，不要求每个简单任务都机械执行一套固定清单。项目已有的规范与测试优先；如果项目处于原型阶段或缺少某些机制，就从现有材料出发并标注必要假设。
+
+## 与视觉叙事 skill 的分工
+
+本 skill 与 [Visual Narrative Game Production](https://github.com/wyf345/visual-narrative-game-production) 属于同一组互补能力：
+
+| Skill | 主要负责 |
+|---|---|
+| **Visual Narrative Game Production** | 玩家体验、镜头与节拍、动作呈现、画面和文字的关系、视觉转场与连续性 |
+| **Ren'Py Visual Novel Production** | Ren'Py 脚本接入、路线和状态、界面系统、存档影响及项目内验证 |
+
+如果当前任务是判断怎样呈现一个动作或转场，优先使用视觉叙事 skill；如果演出已经明确，需要接进 Ren'Py，使用本 skill；若任务同时涉及创作判断和工程实现，可结合两者。
+
+## 边界
+
+- 主要服务 Ren'Py 视觉小说，不承诺把 Ren'Py 做法直接推广到其他游戏引擎。
+- 不替代独立文学审稿，也不自动批准或修改项目的正式剧情稿。
+- 不要求所有项目采用同一种路线编号、状态模型、UI 结构、素材目录或测试框架。
+- 具体 Ren'Py 语法和行为应结合项目支持的 Ren'Py 版本及项目实现确认。
+- 画面审美和游戏体验仍需要在游戏中试玩；lint 或自动测试不能代替玩家验收。
+
+## 安装与调用
+
+将 `renpy-visual-novel-production` 文件夹放入 Codex 能识别的 skills 目录，然后显式调用 `$renpy-visual-novel-production`，或让 Codex 根据任务自动选择。
+
+仓库中的 `SKILL.md` 是 skill 入口，可单独使用。它不依赖某个特定视觉小说项目，也不携带项目专属素材或配置。
